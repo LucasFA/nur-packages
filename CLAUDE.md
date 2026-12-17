@@ -42,7 +42,6 @@ There is no test suite beyond the packages' own `doCheck` phases; "testing" a ch
 
 ## Known-broken / leftover files
 
-- `shell.nix` and the flake's `devShells.default` both fail to evaluate. `shell.nix` refers to an undefined `python-slimbook`. In the devShell, `pkgs.callPackage ./pkgs/python-slimbook { … }` is written as separate list elements and never applied.
 - `scripts/update.nix` + `scripts/update.py` were copied from nixpkgs' `maintainers/scripts/update.nix`. They call `default.nix` with nixpkgs-style args (`overlays`, `config`), which it doesn't accept. `scripts/colinsane-update` was copied from another repo and expects `updateTargets`/`updateScripts` attrs that don't exist. Use `scripts/update.sh` or `nix-update` directly.
 - `.github/workflows/` is empty (the CI build was deleted), so the README badges are stale.
 
