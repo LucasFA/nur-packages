@@ -16,14 +16,14 @@ the `led_keyboard.c` the Hero's RGB keyboard needs.
 |---|---|---|
 | `libslimbook` | 1.29.0 | `slimbookctl`, udev rule, settings unit, sleep hook |
 | `python-slimbook` | 1.27.0 | ctypes bindings, loads libslimbook by store path |
-| `linuxPackages_*.qc71_slimbook_laptop` | 1.3.3 | tag on the `generic_slimbook` branch; built against kernels 6.12, 6.17, 6.18 and 7.3.9 |
+| `linuxPackages_*.qc71_slimbook_laptop` | 1.3.3 | tag on the `generic_slimbook` branch; built against kernels 6.12, 6.17, 6.18 and 7.3.9. Ships a `.ko.cer` (nixpkgs' per-module signing; expected) |
 | `slimbook-controlpanel` | 0-unstable-2026-12-18 | Qt6 GUI plus a root D-Bus server; no upstream tags yet |
 | `slimbook-service` | 1.0.16-unstable-2026-12-10 | root daemon (`slimbook-service`) plus tray (`slimbookindicator`); 7 commits past 1.0.16, including the power-profiles-daemon/EC sync |
 
 NixOS module `modules/slimbook.nix`:
 
 ```nix
-imports = [ nur.modules.slimbook ];      # or (import ./modules).slimbook
+imports = [ inputs.nur-lucasfa.nixosModules.slimbook ];  # flake input; or nur.repos.<you>.modules.slimbook
 hardware.slimbook.enable = true;         # libslimbook udev rule, settings unit, sleep hook
 hardware.slimbook.qc71.enable = true;    # kernel module, loaded at boot
 # hardware.slimbook.service.enable      defaults to true
@@ -68,12 +68,8 @@ system. None of it has run on the laptop:
      directly. The control panel may also cover the colour.
 2. **The udev rule above**, whether or not the app gets packaged. It's
    the narrow alternative to a setuid `slimbookctl`.
-3. **Committing `docs/slimbook.md`** (this file), or keeping it out of the repo.
-4. **`pkgs/python-slimbook/license.patch`**: nothing applies it. Wire it
+3. **`pkgs/python-slimbook/license.patch`**: nothing applies it. Wire it
    into `patches` or delete it.
-5. **`flake.lock`** pins a nixpkgs from 2025-11-05, which still has kernels
-   6.12 and 6.17. Renovate normally updates it; worth doing before
-   relying on newer kernels.
 
 ## Left to package
 
