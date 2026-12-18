@@ -22,7 +22,11 @@ in
   overlays = import ./overlays; # nixpkgs overlays
 
   inherit libslimbook python-slimbook slimbook-controlpanel;
-  # qc71_slimbook_laptop = pkgs.callPackage ./pkgs/qc71_slimbook_laptop { };
+  # Built against the default kernel, so `nix-update` and scripts/update.sh
+  # can reach it. Other kernels: the overlay (linuxPackages_*) or the module.
+  qc71_slimbook_laptop =
+    pkgs.linuxPackages.callPackage ./pkgs/linux-packages/qc71_slimbook_laptop.nix
+      { };
   slimbook-service = pkgs.callPackage ./pkgs/slimbook-service {
     inherit libslimbook python-slimbook slimbook-controlpanel;
   };
