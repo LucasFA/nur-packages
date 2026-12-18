@@ -24,6 +24,9 @@ nix build .#checks.x86_64-linux.{qc71,slimbook-module}   # just one of them
 # Format every .nix file (nixfmt, through treefmt). `--ci` still rewrites files before failing
 nix fmt
 
+# Unused arguments/bindings (not in CI)
+nix run nixpkgs#deadnix -- --fail
+
 # Shell with jq, nix-update and the formatter (what scripts/update.sh needs)
 nix develop
 

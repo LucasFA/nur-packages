@@ -6,7 +6,7 @@ final: prev: {
     packagesFor =
       kernel:
       (prev.linuxKernel.packagesFor kernel).extend (
-        kFinal: kPrev:
+        kFinal: _kPrev:
         (final.lib.filesystem.packagesFromDirectoryRecursive {
           inherit (kFinal) callPackage;
           directory = ../pkgs/linux-packages;

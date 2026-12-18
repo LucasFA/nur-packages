@@ -1,12 +1,7 @@
 {
-  stdenv,
   lib,
   fetchFromGitHub,
-  python3,
   python3Packages,
-  pkg-config,
-  meson,
-  ninja,
   libslimbook,
 }:
 
@@ -39,7 +34,6 @@ python3Packages.buildPythonPackage rec {
 
   build-system = [
     python3Packages.setuptools
-    # python3
   ];
   nativeBuildInputs = with python3Packages; [
     setuptools
