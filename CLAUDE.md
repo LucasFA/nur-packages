@@ -33,6 +33,7 @@ nix-build ci.nix -A buildOutputs
 # Update package versions/hashes
 nix run nixpkgs#nix-update -- --flake libslimbook   # one package
 scripts/update.sh                                   # every flake package, via nix-update (`-unstable-` versions follow the branch)
+# nix-update bumps freefem's version and hash, not 3rdparty.nix: regenerate it (below) after a freefem bump
 
 # Regenerate FreeFem's pinned 3rdparty tarball list (prints a Nix list; save it to pkgs/freefem/3rdparty.nix)
 pkgs/freefem/update.sh
@@ -55,7 +56,6 @@ There is no test suite beyond the packages' own `doCheck` phases and the flake's
 
 ## Known-broken / leftover files
 
-- `scripts/update.nix` + `scripts/update.py` were copied from nixpkgs' `maintainers/scripts/update.nix`. They call `default.nix` with nixpkgs-style args (`overlays`, `config`), which it doesn't accept. `scripts/colinsane-update` was copied from another repo and expects `updateTargets`/`updateScripts` attrs that don't exist. Use `scripts/update.sh` or `nix-update` directly.
 - The README badges are stale: they point at the old "Build and populate cache" workflow and a Cachix placeholder. CI is now `.github/workflows/check.yml` (formatting + `nix flake check`), with no cache.
 
 ## Conventions
