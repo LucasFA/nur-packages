@@ -56,11 +56,11 @@ There is no test suite beyond the packages' own `doCheck` phases and the flake's
 ## Known-broken / leftover files
 
 - `scripts/update.nix` + `scripts/update.py` were copied from nixpkgs' `maintainers/scripts/update.nix`. They call `default.nix` with nixpkgs-style args (`overlays`, `config`), which it doesn't accept. `scripts/colinsane-update` was copied from another repo and expects `updateTargets`/`updateScripts` attrs that don't exist. Use `scripts/update.sh` or `nix-update` directly.
-- `.github/workflows/` is empty (the CI build was deleted), so the README badges are stale.
+- The README badges are stale: they point at the old "Build and populate cache" workflow and a Cachix placeholder. CI is now `.github/workflows/check.yml` (formatting + `nix flake check`), with no cache.
 
 ## Conventions
 
 - Commit messages: `<package>: <change>` (for example, `qc71: fix install failure`, `freefem: init`).
 - Prefer `fetchFromGitHub` with `tag = version` where upstream tags releases. Use `--replace-fail` in `substituteInPlace`. Use `lib.` prefixes instead of `with lib;`.
 - Mark packages `meta.broken` or give them an unfree license so `ci.nix` filters them out of builds.
-- Dependency bumps for GitHub Actions/flake inputs come from Dependabot and Renovate.
+- Dependency bumps for GitHub Actions/flake inputs come from Dependabot and Renovate (Renovate's nix manager is opt-in; `renovate.json` enables it and `lockFileMaintenance` for `flake.lock`).
