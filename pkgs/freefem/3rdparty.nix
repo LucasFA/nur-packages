@@ -101,12 +101,12 @@
     }
     {
         name = "mmg.zip";
-        url = "https://github.com/prj-/mmg/archive/1e26c551fdb969b38da46389bb0d95a35eb70d9d.zip";
+        url = "https://github.com/MmgTools/mmg/archive/1e26c551fdb969b38da46389bb0d95a35eb70d9d.zip";
         sha256 = "00giprr62qimxry78ry8faiimpjn4xcsb587j2rxi521mch7087s";
     }
     {
         name = "parmmg.zip";
-        url = "https://github.com/prj-/ParMmg/archive/9cb2f7a22ef590d196d028970f462889bf610c53.zip";
+        url = "https://github.com/MmgTools/ParMmg/archive/9cb2f7a22ef590d196d028970f462889bf610c53.zip";
         sha256 = "19l225r6xmsih0lr3alwlyqhlbxvqhifz7hsnl3sbi7ci5fzbrmx";
     }
     {
@@ -196,12 +196,12 @@
     }
     {
         name = "a6ca7272732cfb05c39b5654057cc1a699d27e39.tar.gz";
-        url = "https://github.com/prj-/mmg/archive/a6ca7272732cfb05c39b5654057cc1a699d27e39.tar.gz";
+        url = "https://github.com/MmgTools/mmg/archive/a6ca7272732cfb05c39b5654057cc1a699d27e39.tar.gz";
         sha256 = "09a1adrc3692bvxlvg1mznpa4kxscgz5g5v99xy5nrxmvdbdikzf";
     }
     {
         name = "03d68ed3fbd4dc227f045d63bb61d9b3d499d7df.tar.gz";
-        url = "https://github.com/prj-/ParMmg/archive/03d68ed3fbd4dc227f045d63bb61d9b3d499d7df.tar.gz";
+        url = "https://github.com/MmgTools/ParMmg/archive/03d68ed3fbd4dc227f045d63bb61d9b3d499d7df.tar.gz";
         sha256 = "0g0xr8r74lgzrqdly4nxw2v3ghjrzz9gmyjpysfg7g4311czmy32";
     }
     {

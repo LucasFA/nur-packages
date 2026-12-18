@@ -20,6 +20,9 @@ echo "["
 for SRC in $SOURCES ; do
     PKG=$(echo "$SRC" | cut -d, -f4)
     URL=$(echo "$SRC" | cut -d, -f2)
+    # FreeFem still points at PETSc's prj- forks, which are gone; the same
+    # commits live upstream
+    URL=${URL/github.com\/prj-\//github.com\/MmgTools\/}
     SHA256=$(timeout 20 nix-prefetch-url "$URL" || true)
     if [ -z "$SHA256" ] ; then
         URL="http://pkgs.freefem.org/$PKG"
@@ -50,8 +53,8 @@ mumps ['https://graal.ens-lyon.fr/MUMPS/MUMPS_5.5.1.tar.gz', 'http://ftp.mcs.anl
 scalapack ['git://https://github.com/Reference-ScaLAPACK/scalapack', 'https://github.com/Reference-ScaLAPACK/scalapack/archive/5bad7487f496c811192334640ce4d3fc5f88144b.tar.gz']
 superlu ['git://https://github.com/xiaoyeli/superlu', 'https://github.com/xiaoyeli/superlu/archive/v5.3.0.tar.gz']
 hpddm ['git://https://github.com/hpddm/hpddm', 'https://github.com/hpddm/hpddm/archive/v2.2.2.tar.gz']
-mmg ['git://https://github.com/prj-/mmg.git', 'https://github.com/prj-/mmg/archive/a6ca7272732cfb05c39b5654057cc1a699d27e39.tar.gz']
-parmmg ['git://https://github.com/prj-/ParMmg.git', 'https://github.com/prj-/ParMmg/archive/03d68ed3fbd4dc227f045d63bb61d9b3d499d7df.tar.gz']
+mmg ['git://https://github.com/prj-/mmg.git', 'https://github.com/MmgTools/mmg/archive/a6ca7272732cfb05c39b5654057cc1a699d27e39.tar.gz']
+parmmg ['git://https://github.com/prj-/ParMmg.git', 'https://github.com/MmgTools/ParMmg/archive/03d68ed3fbd4dc227f045d63bb61d9b3d499d7df.tar.gz']
 tetgen ['http://www.tetgen.org/1.5/src/tetgen1.6.0.tar.gz', 'http://ftp.mcs.anl.gov/pub/petsc/externalpackages/tetgen1.6.0.tar.gz']
 f2cblaslapack ['http://ftp.mcs.anl.gov/pub/petsc/externalpackages/f2cblaslapack-3.8.0.q0.tar.gz', 'http://ftp.mcs.anl.gov/pub/petsc/externalpackages/f2cblaslapack-3.8.0.q0.tar.gz']
 htool ['git://https://github.com/htool-ddm/htool', 'https://github.com/htool-ddm/htool/archive/a23ddbb86c23d17beb147db43b42502fbe0db0ca.tar.gz']" |
