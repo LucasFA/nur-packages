@@ -12,6 +12,8 @@
 
 let
   libslimbook = pkgs.callPackage ./pkgs/libslimbook { };
+  python-slimbook = pkgs.callPackage ./pkgs/python-slimbook { inherit libslimbook; };
+  slimbook-controlpanel = pkgs.callPackage ./pkgs/slimbook-controlpanel { inherit libslimbook; };
 in
 {
   # The `lib`, `modules`, and `overlays` names are special
@@ -19,9 +21,10 @@ in
   modules = import ./modules; # NixOS modules
   overlays = import ./overlays; # nixpkgs overlays
 
-  libslimbook = libslimbook;
-  python-slimbook = pkgs.callPackage ./pkgs/python-slimbook { inherit libslimbook; };
-  slimbook-controlpanel = pkgs.callPackage ./pkgs/slimbook-controlpanel { inherit libslimbook; };
+  inherit libslimbook python-slimbook slimbook-controlpanel;
   # qc71_slimbook_laptop = pkgs.callPackage ./pkgs/qc71_slimbook_laptop { };
+  slimbook-service = pkgs.callPackage ./pkgs/slimbook-service {
+    inherit libslimbook python-slimbook slimbook-controlpanel;
+  };
   freefem = pkgs.callPackage ./pkgs/freefem {};
 }
