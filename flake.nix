@@ -16,6 +16,8 @@
       packages = forAllSystems (
         system: nixpkgs.lib.filterAttrs (_: v: nixpkgs.lib.isDerivation v) self.legacyPackages.${system}
       );
+      # Modules import ../default.nix with the system's own pkgs: no overlay needed
+      nixosModules = import ./modules;
       devShells = forAllSystems (system: {
         default = nixpkgs.legacyPackages.${system}.mkShell {
           packages = [ self.packages.${system}.python-slimbook ];
