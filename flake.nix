@@ -5,7 +5,11 @@
     { self, nixpkgs }:
     let
       inherit (nixpkgs) lib;
-      forAllSystems = lib.genAttrs lib.systems.flakeExposed;
+      # Everything here is Linux-only
+      forAllSystems = lib.genAttrs [
+        "x86_64-linux"
+        "aarch64-linux"
+      ];
       # nixpkgs with our overlays, once per system
       pkgsFor = forAllSystems (
         system:
