@@ -26,5 +26,5 @@ in
   slimbook-service = pkgs.callPackage ./pkgs/slimbook-service {
     inherit libslimbook python-slimbook slimbook-controlpanel;
   };
-  freefem = pkgs.callPackage ./pkgs/freefem {};
+  freefem = pkgs.callPackage ./pkgs/freefem { };
 }
