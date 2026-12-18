@@ -1,5 +1,4 @@
-final: prev:
-{
+final: prev: {
   linuxKernel = prev.linuxKernel // {
     # don't update since most of these come from  nixpkgs
     updateWithSuper = false;
@@ -14,12 +13,4 @@ final: prev:
         })
       );
   };
-
-  # Bring up the packages to the top-level
-  inherit
-    (final.lib.filesystem.packagesFromDirectoryRecursive {
-      inherit (final) callPackage;
-      directory = ../pkgs/linux-packages;
-    })
-    ;
 }
